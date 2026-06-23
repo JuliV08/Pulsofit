@@ -1,0 +1,19 @@
+# Build artifacts .NET
+bin/
+obj/
+*.user
+
+# Estado de herramientas (Claude / oh-my-claudecode)
+.omc/
+.claude/
+
+# Logs
+*.log
+
+# IDE
+.vs/
+.idea/
+
+# SO
+Thumbs.db
+.DS_Store
