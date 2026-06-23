@@ -1,0 +1,75 @@
+@model RegistroViewModel
+@{
+    ViewData["Title"] = "Editar usuario";
+    int userId = (int)ViewBag.UsuarioId;
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Editar usuario</h1>
+        <p class="page-subtitle">Dejá el campo de contraseña vacío para no cambiarla</p>
+    </div>
+    <a asp-action="Lista" class="btn-outline-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Volver
+    </a>
+</div>
+
+<div class="card-dark form-section">
+    <form asp-action="Editar" asp-route-id="@userId" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group-mb">
+            <label asp-for="Username" class="form-label-custom">Usuario *</label>
+            <input asp-for="Username" class="form-control-dark" />
+            <span asp-validation-for="Username" class="field-error"></span>
+        </div>
+
+        <div class="form-group-mb">
+            <label asp-for="Password" class="form-label-custom">Nueva contraseña <span style="color:var(--muted);">(opcional)</span></label>
+            <div class="input-group-dark">
+                <input asp-for="Password" id="pwd1" type="password" class="form-control-dark"
+                       placeholder="Dejá vacío para no cambiar" />
+                <button type="button" class="pwd-toggle" onclick="toggleField('pwd1')" aria-label="Ver">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none"
+                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="form-group-mb">
+            <label asp-for="RolId" class="form-label-custom">Rol</label>
+            <select asp-for="RolId" asp-items="ViewBag.Roles" class="form-control-dark">
+                <option value="">— Sin rol —</option>
+            </select>
+        </div>
+
+        <hr class="divider" />
+        <div style="display:flex; gap:0.75rem;">
+            <button type="submit" class="btn-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Guardar cambios
+            </button>
+            <a asp-action="Lista" class="btn-outline-dark">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+<script>
+    function toggleField(id) {
+        const f = document.getElementById(id);
+        f.type = f.type === 'password' ? 'text' : 'password';
+    }
+</script>
+}

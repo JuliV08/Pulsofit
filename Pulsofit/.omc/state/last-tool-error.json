@@ -1,0 +1,7 @@
+{
+  "tool_name": "PowerShell",
+  "tool_input_preview": "{\"command\":\"$env:PGPASSWORD = \\\"admin123\\\"\\n$psql = \\\"C:\\\\Program Files\\\\PostgreSQL\\\\18\\\\bin\\\\psql.exe\\\"\\n\\\"=== Bases existentes ===\\\"\\n& $psql -U postgres -c \\\"\\\\l\\\" 2>&1 | Select-String -Pattern \\\"p...",
+  "error": "Exit code 2\n=== Bases existentes ===\r\n\r\n Pulsofit       | postgres | UTF8       | libc                | Spanish_Argentina.1252 | Spanish_Argentina.1252 |      \r\n               |             | \r\n pulsofitdb     | postgres | UTF8       | libc                | Spanish_Argentina.1252 | Spanish_Argentina.1252 |      \r\n               |             | \r\n=== Conexion con nombre exacto PulsofitDB (mayusculas) ===\r\npsql.exe : psql: error: fall� la conexi�n al servidor en �localhost� (::1), puerto 5432: FAT...",
+  "timestamp": "2026-06-23T19:09:01.620Z",
+  "retry_count": 1
+}

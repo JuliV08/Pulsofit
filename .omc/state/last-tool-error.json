@@ -1,0 +1,7 @@
+{
+  "tool_name": "PowerShell",
+  "tool_input_preview": "{\"command\":\"$env:PATH = [System.Environment]::GetEnvironmentVariable(\\\"PATH\\\",\\\"Machine\\\") + \\\";\\\" + [System.Environment]::GetEnvironmentVariable(\\\"PATH\\\",\\\"User\\\")\\n# Check what's in Program Files SQ...",
+  "error": "Exit code 1\nName\r\n----\r\n160",
+  "timestamp": "2026-06-23T18:35:29.869Z",
+  "retry_count": 1
+}

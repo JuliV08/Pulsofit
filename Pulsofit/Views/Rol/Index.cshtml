@@ -1,0 +1,76 @@
+@model List<Rol>
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Roles</h1>
+        <p class="page-subtitle">@Model.Count rol(es) registrados</p>
+    </div>
+    <a asp-action="Crear" class="btn-accent">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        Nuevo rol
+    </a>
+</div>
+
+<div class="card-dark" style="padding:0; overflow:hidden;">
+    @if (!Model.Any())
+    {
+        <div style="text-align:center; padding:3rem; color:var(--muted);">
+            <p>No hay roles registrados.</p>
+        </div>
+    }
+    else
+    {
+        <table class="table-dark-custom">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th style="text-align:right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td data-label="#">@r.Id</td>
+                        <td data-label="Nombre"><span class="badge-role">@r.Nombre</span></td>
+                        <td data-label="Descripción" style="color:var(--muted);">
+                            @(r.Descripcion ?? "—")
+                        </td>
+                        <td data-label="Acciones" style="text-align:right;">
+                            <div style="display:flex; gap:0.4rem; justify-content:flex-end;">
+                                <a asp-action="Editar" asp-route-id="@r.Id" class="btn-edit-soft">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none"
+                                         viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                    </svg>
+                                    Editar
+                                </a>
+                                <form asp-action="Eliminar" asp-route-id="@r.Id" method="post" style="display:inline;"
+                                      onsubmit="return confirm('¿Eliminar el rol @r.Nombre?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn-danger-soft">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none"
+                                             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        Eliminar
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pulsofit</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark-custom">
+        <div class="d-flex align-items-center w-100 flex-wrap gap-2">
+            <a class="navbar-brand-custom me-3" asp-controller="Home" asp-action="Index">
+                <span class="brand-dot"></span>
+                Pulsofit
+            </a>
+
+            <button class="navbar-toggler btn-outline-dark border-0 d-md-none ms-auto" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navMenu" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="d-flex align-items-center gap-1 list-unstyled mb-0 flex-wrap mt-2 mt-md-0">
+                    <li>
+                        <a class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+                           asp-controller="Home" asp-action="Index">
+                            Inicio
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Usuario" && ViewContext.RouteData.Values["action"]?.ToString() != "Index" ? "active" : "")"
+                           asp-controller="Usuario" asp-action="Lista">
+                            Usuarios
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Rol" ? "active" : "")"
+                           asp-controller="Rol" asp-action="Index">
+                            Roles
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-link-custom @(ViewContext.RouteData.Values["controller"]?.ToString() == "Vehiculo" ? "active" : "")"
+                           asp-controller="Vehiculo" asp-action="Index">
+                            Vehículos
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 ms-auto mt-2 mt-md-0">
+                    @if (Context.Session.GetString("UsuarioLogueado") != null)
+                    {
+                        <span class="badge-role" style="font-size:0.75rem;">
+                            @Context.Session.GetString("UsuarioLogueado")
+                        </span>
+                        <a class="nav-link-custom nav-logout" asp-controller="Usuario" asp-action="Logout">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+                                 stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                            </svg>
+                            Salir
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        @if (TempData["Exito"] != null)
+        {
+            <div class="alert-dark-success">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                @TempData["Exito"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-dark-error">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                @TempData["Error"]
+            </div>
+        }
+
+        <main>@RenderBody()</main>
+    </div>
+
+    <footer class="footer-custom">
+        &copy; 2026 Pulsofit &mdash; Trabajo Práctico
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

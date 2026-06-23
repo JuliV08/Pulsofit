@@ -1,0 +1,48 @@
+@model Rol
+@{
+    ViewData["Title"] = "Nuevo rol";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Nuevo rol</h1>
+        <p class="page-subtitle">Definí un nuevo rol para los usuarios</p>
+    </div>
+    <a asp-action="Index" class="btn-outline-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Volver
+    </a>
+</div>
+
+<div class="card-dark form-section">
+    <form asp-action="Crear" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group-mb">
+            <label asp-for="Nombre" class="form-label-custom">Nombre *</label>
+            <input asp-for="Nombre" class="form-control-dark" placeholder="Ej: Administrador" />
+            <span asp-validation-for="Nombre" class="field-error"></span>
+        </div>
+
+        <div class="form-group-mb">
+            <label asp-for="Descripcion" class="form-label-custom">Descripción <span style="color:var(--muted);">(opcional)</span></label>
+            <input asp-for="Descripcion" class="form-control-dark" placeholder="Descripción breve del rol" />
+            <span asp-validation-for="Descripcion" class="field-error"></span>
+        </div>
+
+        <hr class="divider" />
+        <div style="display:flex; gap:0.75rem;">
+            <button type="submit" class="btn-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Guardar
+            </button>
+            <a asp-action="Index" class="btn-outline-dark">Cancelar</a>
+        </div>
+    </form>
+</div>
